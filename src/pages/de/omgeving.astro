@@ -79,10 +79,9 @@ import PageHeader from '../../components/PageHeader.astro';
         // Initialize Map
         const map = L.map('map').setView([52.146, 5.120], 11); // Center roughly between points
 
-        // Add Tile Layer (CartoDB Voyager for a clean, light look)
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-          subdomains: 'abcd',
+        // Kaarttegels van OpenStreetMap; die van CARTO vragen inmiddels een sleutel.
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende',
           maxZoom: 19
         }).addTo(map);
 

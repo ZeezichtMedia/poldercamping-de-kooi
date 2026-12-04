@@ -9,7 +9,8 @@ const navTranslations = {
     omgeving: 'Omgeving',
     tarieven: 'Tarieven',
     contact: 'Contact',
-    book: 'Boek Nu'
+    book: 'Boek Nu',
+    close: 'Menu sluiten'
   },
   en: {
     home: 'Home',
@@ -18,7 +19,8 @@ const navTranslations = {
     omgeving: 'Surroundings',
     tarieven: 'Rates',
     contact: 'Contact',
-    book: 'Book Now'
+    book: 'Book Now',
+    close: 'Close menu'
   },
   de: {
     home: 'Home',
@@ -27,7 +29,8 @@ const navTranslations = {
     omgeving: 'Umgebung',
     tarieven: 'Preise',
     contact: 'Kontakt',
-    book: 'Jetzt buchen'
+    book: 'Jetzt buchen',
+    close: 'Menü schließen'
   }
 };
 
@@ -49,10 +52,19 @@ const links = [
 
 const { pathname } = Astro.url;
 
+// Pagina's met een eigen naam per taal. De rest heet overal hetzelfde.
+const vertaaldePaginas = [
+  { nl: 'reserveren', en: 'book', de: 'reservieren' },
+];
+
 function getLangUrl(targetLocale) {
   const parts = pathname.split('/').filter(Boolean);
   if (['en', 'de'].includes(parts[0])) {
     parts.shift();
+  }
+  if (parts[0]) {
+    const pagina = vertaaldePaginas.find((p) => Object.values(p).includes(parts[0]));
+    if (pagina) parts[0] = pagina[targetLocale];
   }
   const cleanPath = parts.join('/');
   
@@ -138,11 +150,21 @@ function getLangUrl(targetLocale) {
 
 <div 
   id="mobile-menu" 
-  class="fixed inset-y-0 right-0 w-[85%] max-w-sm bg-white z-[51] transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden flex flex-col shadow-2xl overflow-y-auto"
+  class="fixed inset-y-0 right-0 w-[85%] max-w-sm bg-white z-[51] transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden flex flex-col overflow-y-auto"
   role="dialog" 
   aria-modal="true" 
   aria-label="Mobile navigation"
 >
+  <button
+    id="mobile-menu-close"
+    type="button"
+    class="absolute top-6 right-5 p-2 text-polder-green hover:text-polder-orange transition-colors focus:outline-none focus:ring-2 focus:ring-polder-orange rounded-lg"
+    aria-label={t.close}
+  >
+    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  </button>
   <div class="pt-24 px-8 pb-8 flex flex-col h-full">
     <nav class="flex flex-col gap-6 items-center flex-1">
       {links.map((link, index) => (
@@ -189,6 +211,11 @@ function getLangUrl(targetLocale) {
   #mobile-menu-backdrop.is-open {
     opacity: 1;
     pointer-events: auto;
+  }
+
+  /* De schaduw alleen als de lade open is; dicht lekte hij langs de rechterrand. */
+  #mobile-menu.is-open {
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
   }
 
   /* Link Animations */
@@ -263,6 +290,10 @@ function getLangUrl(targetLocale) {
     }
 
     backdrop?.addEventListener('click', closeMenu);
+    document.getElementById('mobile-menu-close')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeMenu();
+    });
 
     links?.forEach(link => {
       link.addEventListener('click', closeMenu);

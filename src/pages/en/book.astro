@@ -14,6 +14,7 @@ import PageHeader from '../../components/PageHeader.astro';
       <h2 class="text-3xl font-bold text-polder-green mb-6">Send Request</h2>
       <p class="text-stone-600 mb-8">
         Fill out the form below to request a reservation. We will contact you as soon as possible to confirm.
+        The button below opens the email app on this device, with your request already filled in. We only receive the request once that email has been sent.
       </p>
 
       <form class="space-y-6" id="reservation-form">
@@ -70,8 +71,11 @@ import PageHeader from '../../components/PageHeader.astro';
         </div>
 
         <button type="submit" class="w-full bg-polder-orange text-white font-bold text-lg py-4 rounded-xl hover:bg-polder-orange-dark transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all">
-          Send Request
+          Create email with request
         </button>
+        <p class="text-sm text-stone-500 text-center">
+          No email opening? Send your request to <a href="mailto:poldercampingdekooi@outlook.com" class="font-bold text-polder-green underline underline-offset-4 break-all">poldercampingdekooi@outlook.com</a> or call <a href="tel:+31623140717" class="font-bold text-polder-green underline underline-offset-4 whitespace-nowrap">06-23140717</a>.
+        </p>
       </form>
     </div>
   </main>

@@ -14,6 +14,7 @@ import PageHeader from '../../components/PageHeader.astro';
       <h2 class="text-3xl font-bold text-polder-green mb-6">Anfrage Senden</h2>
       <p class="text-stone-600 mb-8">
         Füllen Sie das untenstehende Formular aus, um eine Reservierungsanfrage zu senden. Wir werden uns so schnell wie möglich bei Ihnen melden, um die Reservierung zu bestätigen.
+        Der Knopf unten öffnet das E-Mail-Programm auf diesem Gerät, mit der Anfrage bereits ausgefüllt. Die Anfrage kommt erst bei uns an, wenn diese E-Mail verschickt ist.
       </p>
 
       <form class="space-y-6" id="reservation-form">
@@ -70,8 +71,11 @@ import PageHeader from '../../components/PageHeader.astro';
         </div>
 
         <button type="submit" class="w-full bg-polder-orange text-white font-bold text-lg py-4 rounded-xl hover:bg-polder-orange-dark transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all">
-          Anfrage Senden
+          E-Mail mit Anfrage erstellen
         </button>
+        <p class="text-sm text-stone-500 text-center">
+          Öffnet sich keine E-Mail? Dann senden Sie die Anfrage an <a href="mailto:poldercampingdekooi@outlook.com" class="font-bold text-polder-green underline underline-offset-4 break-all">poldercampingdekooi@outlook.com</a> oder rufen Sie an: <a href="tel:+31623140717" class="font-bold text-polder-green underline underline-offset-4 whitespace-nowrap">06-23140717</a>.
+        </p>
       </form>
     </div>
   </main>

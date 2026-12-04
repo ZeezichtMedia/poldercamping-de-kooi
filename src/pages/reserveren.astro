@@ -14,6 +14,7 @@ import PageHeader from '../components/PageHeader.astro';
       <h2 class="text-3xl font-bold text-polder-green mb-6">Aanvraag Versturen</h2>
       <p class="text-stone-600 mb-8">
         Vul onderstaand formulier in om een reserveringsaanvraag te doen. Wij nemen zo spoedig mogelijk contact met u op om de reservering te bevestigen.
+        De knop hieronder opent het e-mailprogramma op dit apparaat, met de aanvraag al ingevuld. De aanvraag is pas bij ons als die e-mail is verzonden.
       </p>
 
       <form class="space-y-6" id="reservation-form">
@@ -70,8 +71,11 @@ import PageHeader from '../components/PageHeader.astro';
         </div>
 
         <button type="submit" class="w-full bg-polder-orange text-white font-bold text-lg py-4 rounded-xl hover:bg-polder-orange-dark transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all">
-          Verstuur Aanvraag
+          Maak e-mail met aanvraag
         </button>
+        <p class="text-sm text-stone-500 text-center">
+          Opent er geen e-mail? Mail de aanvraag dan naar <a href="mailto:poldercampingdekooi@outlook.com" class="font-bold text-polder-green underline underline-offset-4 break-all">poldercampingdekooi@outlook.com</a> of bel <a href="tel:+31623140717" class="font-bold text-polder-green underline underline-offset-4 whitespace-nowrap">06-23140717</a>.
+        </p>
       </form>
     </div>
   </main>
