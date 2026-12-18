@@ -5,7 +5,6 @@ const navTranslations = {
   nl: {
     home: 'Home',
     camping: 'De Camping',
-    pipowagen: 'Pipowagen',
     omgeving: 'Omgeving',
     tarieven: 'Tarieven',
     contact: 'Contact',
@@ -15,7 +14,6 @@ const navTranslations = {
   en: {
     home: 'Home',
     camping: 'The Camping',
-    pipowagen: 'Gypsy Wagon',
     omgeving: 'Surroundings',
     tarieven: 'Rates',
     contact: 'Contact',
@@ -25,7 +23,6 @@ const navTranslations = {
   de: {
     home: 'Home',
     camping: 'Der Camping',
-    pipowagen: 'Zirkuswagen',
     omgeving: 'Umgebung',
     tarieven: 'Preise',
     contact: 'Kontakt',
@@ -44,7 +41,6 @@ function getLocaleUrl(locale, path) {
 const links = [
   { href: getLocaleUrl(currentLocale, '/'), label: t.home },
   { href: getLocaleUrl(currentLocale, '/camping'), label: t.camping },
-  { href: getLocaleUrl(currentLocale, '/pipowagen'), label: t.pipowagen },
   { href: getLocaleUrl(currentLocale, '/omgeving'), label: t.omgeving },
   { href: getLocaleUrl(currentLocale, '/tarieven'), label: t.tarieven },
   { href: getLocaleUrl(currentLocale, '/contact'), label: t.contact },
